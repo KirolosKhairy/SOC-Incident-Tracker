@@ -105,6 +105,7 @@ Frontend получает публичный адрес backend из перем�
 
 ```text
 SOC-Incident-Tracker/
+├── render.yaml
 ├── backend/
 │   ├── src/
 │   │   ├── incidents/
@@ -123,7 +124,8 @@ SOC-Incident-Tracker/
 │   │   ├── App.tsx
 │   │   ├── App.css
 │   │   ├── index.css
-│   │   └── main.tsx
+│   │   ├── main.tsx
+│   │   └── vite-env.d.ts
 │   ├── index.html
 │   ├── package.json
 │   ├── tsconfig.json
