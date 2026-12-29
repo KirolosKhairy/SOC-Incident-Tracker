@@ -2,7 +2,6 @@
 
 **Live demo:** [Открыть SOC Incident Tracker](https://soc-incident-tracker-web.onrender.com)
 
-
 Учебное full-stack приложение для учёта инцидентов информационной безопасности. React-клиент загружает и добавляет инциденты через NestJS API. Сервер хранит записи в массиве в памяти процесса.
 
 ## Технологии
@@ -90,7 +89,7 @@ Frontend получает публичный адрес backend из перем�
 
 ### POST /items
 
-Создаёт инцидент. Обязательное поле — непустой после `trim()` `title`. Дополнительно принимаются `description` и `severity` (`low`, `medium` или `high`).
+Создаёт инцидент. Обязательное поле — непустое после `trim()` `title`. Дополнительно принимаются `description` и `severity` (`low`, `medium` или `high`).
 
 Пример запроса:
 
@@ -192,8 +191,8 @@ console.log('items:', await (await fetch('/api/items')).json());
 ## Скриншоты
 
 - [app.png — приложение после обновления страницы, форма, список и Network Response](docs/screenshots/app.png) — добавлен.
-- [react.png — запрос и фрагмент ответа по React](docs/screenshots/react.png) — осталось добавить.
-- [nest.png — запрос и фрагмент ответа по NestJS](docs/screenshots/nest.png) — осталось добавить.
+- [react.png — запрос и фрагмент ответа по React](docs/screenshots/react.png) — добавлен.
+- [nest.png — запрос и фрагмент ответа по NestJS](docs/screenshots/nest.png) — добавлен.
 
 Скриншот `app.png` показывает реальный интерфейс опубликованного приложения после обновления страницы, запрос GET `items` и три записи в Response. Перед публикацией скриншотов убедитесь, что на них нет секретов и личных данных.
 
