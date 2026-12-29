@@ -19,6 +19,8 @@ jobs:
         working-directory: backend
       - run: npm run build
         working-directory: backend
+      - run: npm run test:smoke
+        working-directory: backend
 
   frontend:
     name: Build React
