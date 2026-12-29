@@ -28,17 +28,21 @@ function IncidentCard({ incident }: IncidentCardProps) {
     <article className="incident-card">
       <div className={'severity-rail severity-' + incident.severity} />
       <div className="incident-card-content">
-        <div className="incident-card-top">
-          <span className={'severity-badge severity-badge-' + incident.severity}>
-            <span className="severity-dot" />{severityLabels[incident.severity]}
-          </span>
-          <time className="incident-date" dateTime={incident.createdAt}>{formatDate(incident.createdAt)}</time>
+        <div className="incident-card-main">
+          <div className="incident-card-top">
+            <span className={'severity-badge severity-badge-' + incident.severity}>
+              <span className="severity-dot" />{severityLabels[incident.severity]}
+            </span>
+          </div>
+          <h3>{incident.title}</h3>
+          {incident.description
+            ? <p className="incident-description">{incident.description}</p>
+            : <p className="incident-description muted-description">Описание не добавлено.</p>}
         </div>
-        <h3>{incident.title}</h3>
-        {incident.description
-          ? <p className="incident-description">{incident.description}</p>
-          : <p className="incident-description muted-description">Описание не добавлено.</p>}
-        <span className="incident-id">ID: {incident.id.slice(0, 8)}</span>
+        <div className="incident-card-meta">
+          <time className="incident-date" dateTime={incident.createdAt}>{formatDate(incident.createdAt)}</time>
+          <span className="incident-id">ID: {incident.id.slice(0, 8)}</span>
+        </div>
       </div>
     </article>
   );
