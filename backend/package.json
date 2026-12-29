@@ -8,6 +8,7 @@
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",
     "start:debug": "nest start --debug --watch",
+    "test:smoke": "node scripts/smoke-test.mjs",
     "lint": "tsc --noEmit -p tsconfig.build.json"
   },
   "dependencies": {
