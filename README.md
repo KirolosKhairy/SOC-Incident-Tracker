@@ -190,9 +190,9 @@ console.log('items:', await (await fetch('/api/items')).json());
 
 ## Скриншоты
 
-- [app.png — приложение после обновления страницы, форма, список и Network Response](docs/screenshots/app.png) — добавлен.
-- [react.png — запрос и фрагмент ответа по React](docs/screenshots/react.png) — добавлен.
-- [nest.png — запрос и фрагмент ответа по NestJS](docs/screenshots/nest.png) — добавлен.
+- [app.png — приложение после обновления страницы, форма, список и Network Response](docs/screenshots/app.png).
+- [react.png — запрос и фрагмент ответа по React](docs/screenshots/react.png).
+- [nest.png — запрос и фрагмент ответа по NestJS](docs/screenshots/nest.png).
 
 Скриншот `app.png` показывает реальный интерфейс опубликованного приложения после обновления страницы, запрос GET `items` и три записи в Response. Перед публикацией скриншотов убедитесь, что на них нет секретов и личных данных.
 
