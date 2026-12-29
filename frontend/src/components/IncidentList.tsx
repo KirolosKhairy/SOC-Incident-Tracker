@@ -28,14 +28,30 @@ function IncidentList({ items, isLoading, error, onRetry, emptyMessage }: Incide
   if (items.length === 0) {
     return (
       <div className="list-state">
-        <span className="state-symbol state-symbol-empty">⌁</span>
+        <span className="state-symbol state-symbol-empty">—</span>
         <h3>Список пуст</h3>
         <p>{emptyMessage}</p>
       </div>
     );
   }
 
-  return <div className="incident-list">{items.map((item) => <IncidentCard key={item.id} incident={item} />)}</div>;
+  return (
+    <div className="incident-table-wrap">
+      <table className="incident-table">
+        <thead>
+          <tr>
+            <th scope="col">Критичность</th>
+            <th scope="col">Инцидент</th>
+            <th scope="col">Дата регистрации</th>
+            <th scope="col">ID</th>
+          </tr>
+        </thead>
+        <tbody>
+          {items.map((item) => <IncidentCard key={item.id} incident={item} />)}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 export default IncidentList;
