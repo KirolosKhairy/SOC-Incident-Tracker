@@ -1,5 +1,8 @@
 # SOC Incident Tracker
 
+**Live demo:** [Открыть SOC Incident Tracker](https://soc-incident-tracker-web.onrender.com)
+
+
 Учебное full-stack приложение для учёта инцидентов информационной безопасности. React-клиент загружает и добавляет инциденты через NestJS API. Сервер хранит записи в массиве в памяти процесса.
 
 ## Технологии
