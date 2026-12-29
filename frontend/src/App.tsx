@@ -97,102 +97,182 @@ function App() {
   const hasFilters = search.trim().length > 0 || severityFilter !== 'all';
 
   return (
-    <main className="app-shell">
-      <header className="topbar">
-        <a className="brand" href="/" aria-label="SOC Tracker — главная">
+    <div className="app-layout">
+      <aside className="sidebar">
+        <a className="brand" href="#overview" aria-label="SOC Tracker — главная">
           <span className="brand-mark">S</span>
-          <span><strong>SOC TRACKER</strong><small>SECURITY OPERATIONS CENTER</small></span>
+          <span className="brand-copy">
+            <strong>SOC TRACKER</strong>
+            <small>SECURITY OPERATIONS</small>
+          </span>
         </a>
-        <div className="topbar-status"><span className="status-dot" />Система учёта SOC</div>
-      </header>
 
-      <section className="page-heading">
-        <div>
-          <p className="eyebrow">МОНИТОРИНГ И РЕАГИРОВАНИЕ</p>
-          <h1>Инциденты безопасности</h1>
-          <p className="page-description">Единый список событий, требующих внимания команды SOC.</p>
+        <div className="sidebar-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        <nav className="sidebar-nav" aria-label="Основная навигация">
+          <a className="nav-link nav-link-active" href="#overview">
+            <span className="nav-icon" aria-hidden="true">▦</span>
+            <span>Обзор</span>
+          </a>
+          <a className="nav-link" href="#incident-list">
+            <span className="nav-icon" aria-hidden="true">≡</span>
+            <span>Инциденты</span>
+            <span className="nav-count">{items.length}</span>
+          </a>
+          <a className="nav-link" href="#new-incident">
+            <span className="nav-icon" aria-hidden="true">＋</span>
+            <span>Новый инцидент</span>
+          </a>
+        </nav>
+
+        <div className="sidebar-spacer" />
+        <div className="sidebar-footer">
+          <span className="sidebar-footer-label">BACKEND ENDPOINT</span>
+          <div className="sidebar-endpoint">
+            <span className="endpoint-indicator" />
+            <code>{API_LABEL}</code>
+          </div>
+          <p>Учебный проект · React + NestJS</p>
         </div>
-        <div className="api-indicator"><span className="api-indicator-dot" />API · {API_LABEL}</div>
-      </section>
+      </aside>
 
-      <section className="metrics-grid" aria-label="Сводка инцидентов">
-        <article className="metric-card">
-          <span className="metric-label">Всего инцидентов</span>
-          <strong>{items.length}</strong>
-          <span className="metric-footnote">В текущей сессии сервера</span>
-        </article>
-        <article className="metric-card metric-high">
-          <span className="metric-label">Критические</span>
-          <strong>{highCount}</strong>
-          <span className="metric-footnote">Высокий уровень</span>
-        </article>
-        <article className="metric-card metric-medium">
-          <span className="metric-label">Средний уровень</span>
-          <strong>{mediumCount}</strong>
-          <span className="metric-footnote">Требуют проверки</span>
-        </article>
-        <article className="metric-card metric-low">
-          <span className="metric-label">Низкий уровень</span>
-          <strong>{lowCount}</strong>
-          <span className="metric-footnote">Информационные события</span>
-        </article>
-      </section>
-
-      <div className="content-grid">
-        <section className="panel form-panel">
-          <div className="panel-heading">
-            <div><p className="eyebrow">НОВАЯ ЗАПИСЬ</p><h2>Добавить инцидент</h2></div>
-            <span className="panel-icon" aria-hidden="true">＋</span>
+      <div className="main-column">
+        <header className="topbar">
+          <div className="breadcrumb">
+            <span>Рабочее пространство</span>
+            <span className="breadcrumb-separator">/</span>
+            <strong>Инциденты</strong>
           </div>
-          <IncidentForm onCreate={handleCreate} isSubmitting={isSubmitting} submitError={submitError} />
-        </section>
-
-        <section className="panel incidents-panel">
-          <div className="panel-heading">
-            <div><p className="eyebrow">ЖУРНАЛ СОБЫТИЙ</p><h2>Последние инциденты</h2></div>
-            <span className="record-count">{filteredItems.length} / {items.length}</span>
+          <div className="topbar-right">
+            <span className="topbar-tag">SECURITY OPERATIONS</span>
+            <span className="topbar-avatar" aria-label="SOC workspace">SO</span>
           </div>
-          <div className="filters-row">
-            <label className="search-field">
-              <span className="visually-hidden">Поиск по инцидентам</span>
-              <span className="search-icon" aria-hidden="true">⌕</span>
-              <input
-                type="search"
-                placeholder="Поиск по заголовку или описанию..."
-                value={search}
-                onChange={(event) => setSearch(event.target.value)}
+        </header>
+
+        <main className="app-content">
+          <section className="page-heading" id="overview">
+            <div>
+              <p className="eyebrow">SECURITY OPERATIONS / INCIDENT MANAGEMENT</p>
+              <h1>Журнал инцидентов</h1>
+              <p className="page-description">
+                Централизованный список событий, требующих внимания команды SOC.
+              </p>
+            </div>
+            <div className="api-indicator">
+              <span className="api-indicator-dot" />
+              <span>API endpoint</span>
+              <code>{API_LABEL}</code>
+            </div>
+          </section>
+
+          <section className="metrics-grid" aria-label="Сводка инцидентов">
+            <article className="metric-card metric-card-total">
+              <div className="metric-card-top">
+                <span className="metric-kicker">ОБЩИЙ ОБЪЁМ</span>
+                <span className="metric-symbol" aria-hidden="true">▤</span>
+              </div>
+              <strong>{items.length}</strong>
+              <span className="metric-label">Всего инцидентов</span>
+            </article>
+            <article className="metric-card metric-card-high">
+              <div className="metric-card-top">
+                <span className="metric-kicker">ПРИОРИТЕТ 01</span>
+                <span className="metric-symbol" aria-hidden="true">!</span>
+              </div>
+              <strong>{highCount}</strong>
+              <span className="metric-label">Высокий уровень</span>
+            </article>
+            <article className="metric-card metric-card-medium">
+              <div className="metric-card-top">
+                <span className="metric-kicker">ПРИОРИТЕТ 02</span>
+                <span className="metric-symbol" aria-hidden="true">◷</span>
+              </div>
+              <strong>{mediumCount}</strong>
+              <span className="metric-label">Средний уровень</span>
+            </article>
+            <article className="metric-card metric-card-low">
+              <div className="metric-card-top">
+                <span className="metric-kicker">ПРИОРИТЕТ 03</span>
+                <span className="metric-symbol" aria-hidden="true">✓</span>
+              </div>
+              <strong>{lowCount}</strong>
+              <span className="metric-label">Низкий уровень</span>
+            </article>
+          </section>
+
+          <div className="content-grid">
+            <section className="panel incidents-panel" id="incident-list">
+              <div className="panel-heading">
+                <div>
+                  <p className="section-kicker">01 / INCIDENT QUEUE</p>
+                  <h2>Очередь инцидентов</h2>
+                  <p className="panel-description">Последние зарегистрированные события безопасности.</p>
+                </div>
+                <span className="record-count">
+                  <strong>{filteredItems.length}</strong>
+                  <span>из {items.length}</span>
+                </span>
+              </div>
+
+              <div className="filters-row">
+                <label className="search-field">
+                  <span className="visually-hidden">Поиск по инцидентам</span>
+                  <span className="search-icon" aria-hidden="true">⌕</span>
+                  <input
+                    type="search"
+                    placeholder="Поиск по заголовку или описанию..."
+                    value={search}
+                    onChange={(event) => setSearch(event.target.value)}
+                  />
+                </label>
+                <label className="severity-select">
+                  <span className="visually-hidden">Фильтр по критичности</span>
+                  <select
+                    value={severityFilter}
+                    onChange={(event) => setSeverityFilter(event.target.value as Severity | 'all')}
+                  >
+                    <option value="all">Все уровни</option>
+                    <option value="high">Высокий</option>
+                    <option value="medium">Средний</option>
+                    <option value="low">Низкий</option>
+                  </select>
+                </label>
+              </div>
+
+              <IncidentList
+                items={filteredItems}
+                isLoading={isLoading}
+                error={loadError}
+                onRetry={() => void loadItems()}
+                emptyMessage={hasFilters
+                  ? 'По заданным условиям ничего не найдено.'
+                  : 'Инцидентов пока нет. Добавьте первую запись через форму.'}
               />
-            </label>
-            <label className="severity-select">
-              <span className="visually-hidden">Фильтр по критичности</span>
-              <select
-                value={severityFilter}
-                onChange={(event) => setSeverityFilter(event.target.value as Severity | 'all')}
-              >
-                <option value="all">Все уровни</option>
-                <option value="high">Высокий</option>
-                <option value="medium">Средний</option>
-                <option value="low">Низкий</option>
-              </select>
-            </label>
-          </div>
-          <IncidentList
-            items={filteredItems}
-            isLoading={isLoading}
-            error={loadError}
-            onRetry={() => void loadItems()}
-            emptyMessage={hasFilters
-              ? 'По заданным условиям ничего не найдено.'
-              : 'Инцидентов пока нет. Добавьте первую запись через форму.'}
-          />
-        </section>
-      </div>
+            </section>
 
-      <footer className="app-footer">
-        <span>SOC INCIDENT TRACKER</span>
-        <span>Учебный проект · React + NestJS · данные хранятся в памяти</span>
-      </footer>
-    </main>
+            <section className="panel form-panel" id="new-incident">
+              <div className="panel-heading">
+                <div>
+                  <p className="section-kicker">02 / NEW RECORD</p>
+                  <h2>Регистрация инцидента</h2>
+                  <p className="panel-description">Добавьте событие в журнал SOC.</p>
+                </div>
+                <span className="form-heading-icon" aria-hidden="true">＋</span>
+              </div>
+              <IncidentForm onCreate={handleCreate} isSubmitting={isSubmitting} submitError={submitError} />
+              <div className="form-security-note">
+                <span className="note-icon" aria-hidden="true">i</span>
+                <span>Новая запись будет сохранена в памяти сервера.</span>
+              </div>
+            </section>
+          </div>
+
+          <footer className="app-footer">
+            <span>SOC INCIDENT TRACKER</span>
+            <span>Учебный проект · React + NestJS · данные хранятся в памяти</span>
+          </footer>
+        </main>
+      </div>
+    </div>
   );
 }
 
