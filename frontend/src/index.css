@@ -1,15 +1,14 @@
 :root{
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:#243447;background:#f3f6f8;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
+  font-family:"Segoe UI",Roboto,Arial,sans-serif;
+  color:#dce4ec;background:#0d141c;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;
   --font-mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
-  --page-bg:#f3f6f8;--sidebar-bg:#142232;--surface:#fff;--surface-raised:#fbfcfd;
-  --border:#e5ebf0;--border-strong:#d6e0e7;--text-primary:#1e2d3d;
-  --text-secondary:#65778a;--text-muted:#8b9aa8;--accent:#2fa887;--accent-strong:#197d65;
-  --danger:#d94d5d;--warning:#c58a2b;--success:#26936f;
+  --page-bg:#0d141c;--sidebar-bg:#111a24;--panel-bg:#151f2a;
+  --border:#2a3744;--text-primary:#e5ecf3;--text-secondary:#9aa8b6;--text-muted:#7c8b9a;
+  --danger:#e17c86;--warning:#d5a34f;--success:#65b997;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{min-width:320px;min-height:100vh;margin:0;background:var(--page-bg)}
 button,input,textarea,select{font:inherit}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #79a5d2;outline-offset:2px}
 #root{min-height:100vh}
