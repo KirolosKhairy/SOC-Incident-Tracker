@@ -4,7 +4,9 @@ import IncidentList from './components/IncidentList';
 import type { CreateIncidentInput, Incident, Severity } from './types/incident';
 import './App.css';
 
-const API_URL = '/api/items';
+const API_BASE_URL = import.meta.env.VITE_API_URL?.replace(/\/$/, '');
+const API_URL = API_BASE_URL ? `${API_BASE_URL}/items` : '/api/items';
+const API_LABEL = API_BASE_URL ? '/items' : '/api/items';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error
@@ -101,7 +103,7 @@ function App() {
           <span className="brand-mark">S</span>
           <span><strong>SOC TRACKER</strong><small>SECURITY OPERATIONS CENTER</small></span>
         </a>
-        <div className="topbar-status"><span className="status-dot" />Локальная система учёта</div>
+        <div className="topbar-status"><span className="status-dot" />Система учёта SOC</div>
       </header>
 
       <section className="page-heading">
@@ -110,7 +112,7 @@ function App() {
           <h1>Инциденты безопасности</h1>
           <p className="page-description">Единый список событий, требующих внимания команды SOC.</p>
         </div>
-        <div className="api-indicator"><span className="api-indicator-dot" />API · /api/items</div>
+        <div className="api-indicator"><span className="api-indicator-dot" />API · {API_LABEL}</div>
       </section>
 
       <section className="metrics-grid" aria-label="Сводка инцидентов">
