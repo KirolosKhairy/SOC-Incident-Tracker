@@ -25,26 +25,21 @@ function formatDate(value: string): string {
 
 function IncidentCard({ incident }: IncidentCardProps) {
   return (
-    <article className="incident-card">
-      <div className={'severity-rail severity-' + incident.severity} />
-      <div className="incident-card-content">
-        <div className="incident-card-main">
-          <div className="incident-card-top">
-            <span className={'severity-badge severity-badge-' + incident.severity}>
-              <span className="severity-dot" />{severityLabels[incident.severity]}
-            </span>
-          </div>
-          <h3>{incident.title}</h3>
-          {incident.description
-            ? <p className="incident-description">{incident.description}</p>
-            : <p className="incident-description muted-description">Описание не добавлено.</p>}
-        </div>
-        <div className="incident-card-meta">
-          <time className="incident-date" dateTime={incident.createdAt}>{formatDate(incident.createdAt)}</time>
-          <span className="incident-id">ID: {incident.id.slice(0, 8)}</span>
-        </div>
-      </div>
-    </article>
+    <tr>
+      <td className="severity-cell">
+        <span className={'severity-badge severity-badge-' + incident.severity}>
+          <span className="severity-dot" />{severityLabels[incident.severity]}
+        </span>
+      </td>
+      <td className="incident-cell">
+        <strong>{incident.title}</strong>
+        <span>{incident.description || 'Описание не добавлено.'}</span>
+      </td>
+      <td className="date-cell">
+        <time dateTime={incident.createdAt}>{formatDate(incident.createdAt)}</time>
+      </td>
+      <td className="id-cell">{incident.id.slice(0, 8)}</td>
+    </tr>
   );
 }
 
